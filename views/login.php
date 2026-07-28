@@ -60,8 +60,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="bg-slate-100 min-h-screen flex items-center justify-center px-4">
     <div class="w-full max-w-sm">
         <div class="text-center mb-8">
-            <div class="font-display font-bold text-2xl text-slate-900">LeaveSlip</div>
-            <div class="text-sm text-slate-500 mt-1">Leave Management System</div>
+            <div class="font-display font-bold text-2xl text-slate-900"><span class="text-red-500">Redlink</span></div>
+            <div class="text-sm text-black mt-1">Leave Management System</div>
         </div>
 
         <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
@@ -75,10 +75,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Employee ID</label>
                     <input type="text" name="employee_id" required autofocus
-                           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+                           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500"
                            placeholder="e.g. EMP-0001">
                 </div>
-                <button type="submit" class="w-full inline-flex items-center justify-center rounded-md bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 hover:bg-emerald-800 transition-colors">
+                <button type="submit" class="w-full inline-flex items-center justify-center rounded-md bg-red-700 text-white text-sm font-medium px-4 py-2.5 hover:bg-red-800 transition-colors">
                     Continue
                 </button>
             </form>

@@ -80,6 +80,26 @@ $historyStmt = $conn->prepare(
 $historyStmt->bind_param('i', $employee['id']);
 $historyStmt->execute();
 $history = $historyStmt->get_result();
+
+// ---- Role-specific pending counts, for sidebar nav badges ----
+$managerPendingCount = 0;
+if ($employee['role'] === 'manager') {
+    $mgrCountStmt = $conn->prepare(
+        "SELECT COUNT(*) AS cnt FROM leave_requests WHERE manager_id = ? AND status = 'pending'"
+    );
+    $mgrCountStmt->bind_param('i', $employee['id']);
+    $mgrCountStmt->execute();
+    $managerPendingCount = (int) $mgrCountStmt->get_result()->fetch_assoc()['cnt'];
+    $mgrCountStmt->close();
+}
+
+$hrPendingCount = 0;
+if ($employee['role'] === 'hr') {
+    $hrCountResult = $conn->query(
+        "SELECT COUNT(*) AS cnt FROM leave_requests WHERE status = 'manager_approved'"
+    );
+    $hrPendingCount = (int) $hrCountResult->fetch_assoc()['cnt'];
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -113,14 +133,31 @@ $history = $historyStmt->get_result();
         <!-- Sidebar: fixed height, own scroll if its content ever overflows, stays put while main content scrolls -->
         <aside class="w-60 shrink-0 bg-slate-900 text-white flex flex-col h-screen overflow-y-auto">
             <div class="px-5 py-6 border-b border-white/10">
-                <div class="font-display font-bold text-lg">LeaveSlip</div>
+                <div class="font-display font-bold text-lg"><span class="text-red-500">Redlink</span></div>
                 <div class="text-xs text-white/50 mt-0.5">Leave Management</div>
             </div>
-            <nav class="flex-1 px-3 py-4">
+            <nav class="flex-1 px-3 py-4 space-y-1">
                 <a href="dashboard.php"
-                    class="block px-3 py-2 rounded-md text-sm font-medium bg-emerald-700 text-white">
+                    class="block px-3 py-2 rounded-md text-sm font-medium bg-red-500 text-white">
                     My Leave Requests
                 </a>
+                <?php if ($employee['role'] === 'manager'): ?>
+                    <a href="manager_dashboard.php"
+                        class="block px-3 py-2 rounded-md text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white">
+                        Team Approvals
+                        <?php if ($managerPendingCount > 0): ?>
+                            <span class="ml-1 inline-flex items-center justify-center w-5 h-5 text-xs rounded-full bg-white/20"><?= e($managerPendingCount) ?></span>
+                        <?php endif; ?>
+                    </a>
+                <?php elseif ($employee['role'] === 'hr'): ?>
+                    <a href="hr_dashboard.php"
+                        class="block px-3 py-2 rounded-md text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white">
+                        HR Approvals
+                        <?php if ($hrPendingCount > 0): ?>
+                            <span class="ml-1 inline-flex items-center justify-center w-5 h-5 text-xs rounded-full bg-white/20"><?= e($hrPendingCount) ?></span>
+                        <?php endif; ?>
+                    </a>
+                <?php endif; ?>
             </nav>
             <div class="px-4 py-4 border-t border-white/10">
                 <div class="text-sm font-medium truncate"><?= e($employee['full_name']) ?></div>

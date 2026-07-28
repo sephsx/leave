@@ -124,20 +124,21 @@ $history = $historyStmt->get_result();
         .font-display { font-family: 'Space Grotesk', sans-serif; }
         .font-mono-plex { font-family: 'IBM Plex Mono', monospace; }
     </style>
+    
 </head>
 <body class="bg-slate-100 min-h-screen">
     <div class="flex min-h-screen">
         <!-- Sidebar -->
         <aside class="w-60 shrink-0 bg-slate-900 text-white flex flex-col">
             <div class="px-5 py-6 border-b border-white/10">
-                <div class="font-display font-bold text-lg">LeaveSlip</div>
+                <div class="font-display font-bold text-lg"><span class="text-red-500">Redlink</span></div>
                 <div class="text-xs text-white/50 mt-0.5">Leave Management</div>
             </div>
             <nav class="flex-1 px-3 py-4 space-y-1">
                 <a href="dashboard.php" class="block px-3 py-2 rounded-md text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white">
                     My Leave Requests
                 </a>
-                <a href="hr_dashboard.php" class="block px-3 py-2 rounded-md text-sm font-medium bg-emerald-700 text-white">
+                <a href="hr_dashboard.php" class="block px-3 py-2 rounded-md text-sm font-medium bg-red-500 text-white">
                     HR Approvals
                     <?php if ($pending->num_rows > 0): ?>
                         <span class="ml-1 inline-flex items-center justify-center w-5 h-5 text-xs rounded-full bg-white/20"><?= e($pending->num_rows) ?></span>
@@ -247,4 +248,4 @@ $history = $historyStmt->get_result();
         </main>
     </div>
 </body>
-</html>
+</html> 
