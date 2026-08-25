@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label class="block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Employee ID</label>
                     <input type="text" name="employee_id" required autofocus
                            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500"
-                           placeholder="e.g. EMP-0001">
+                           placeholder="e.g. 2002">
                 </div>
                 <button type="submit" class="w-full inline-flex items-center justify-center rounded-md bg-red-700 text-white text-sm font-medium px-4 py-2.5 hover:bg-red-800 transition-colors">
                     Continue
